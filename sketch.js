@@ -31,6 +31,7 @@ newGridButton.addEventListener('click', () => {
 
 let gridSize = 16;
 const initialColour = { r: 255, g: 255, b: 255 }; // Blanco
+const opacityAddition = 10 / 100; // aumenta la opacidad en 10% con cada nueva pasada
 
 function getRandomColour() {
   const r = Math.floor(Math.random() * 256);
@@ -46,6 +47,12 @@ function handleHover(e) {
   const isTouchEvent = e.type === 'touchmove';
   const target = isTouchEvent ? document.elementFromPoint(e.touches[0].clientX, e.touches[0].clientY) : e.target;
   target.classList.remove('no-print');
+
+  if (!target.dataset.alpha) target.dataset.alpha = opacityAddition;
+
+  let alpha = parseFloat(target.dataset.alpha);
+  alpha = Math.min(alpha + opacityAddition, 1);
+  target.dataset.alpha = alpha;
 
   const currentCellColour = target.style.backgroundColor;
   const [r, g, b, a = 0] = currentCellColour.match(/[\d.]+/g).map(Number);
