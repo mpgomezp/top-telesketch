@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Telesketch</title>
+  </head>
+  <body>
+    <div class="container"></div>
+    <p class="no-print">Arrastra el cursor sobre la cuadrícula para pintarla.
+         Mantén presionado el botón izquierdo para dejar de pintar mientras estés sobre la cuadrícula.</p>
+    <div class="actions no-print">
+      <button id="change-grid-size">Nueva cuadrícula</button>
+      <fieldset>
+        <input type="checkbox" id="random-colours" name="random-colours" value="random-colours" />
+        <label for="random-colours">Colores aleatorios (Pronto)</label>
+      </fieldset>
+      <button id="print-button" onclick="window.print()">Imprime tu obra de arte</button>
+      <button id="clear-button" onclick="createGrid()">Vaciar cuadrícula</button>
+    </div>
+    <script src="sketch.js"></script>
+  </body>
+</html>
