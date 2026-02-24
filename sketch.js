@@ -1,5 +1,7 @@
 const container = document.querySelector('.container');
 const newGridButton = document.getElementById('change-grid-size');
+const randomColoursCheckbox = document.getElementById('random-colours');
+let isRandomColour = randomColoursCheckbox.checked;
 // Si el botón del mouse está presionado, cancela el efecto de hover
 let isMouseDown = false;
 
@@ -11,6 +13,10 @@ document.addEventListener('mousedown', function (e) {
 document.addEventListener('mouseup', function (e) {
   e.preventDefault();
   isMouseDown = false;
+});
+
+randomColoursCheckbox.addEventListener('change', (e) => {
+  isRandomColour = e.target.checked;
 });
 
 newGridButton.addEventListener('click', () => {
@@ -26,6 +32,12 @@ newGridButton.addEventListener('click', () => {
 let gridSize = 16;
 const initialColour = { r: 255, g: 255, b: 255 }; // Blanco
 
+function getRandomColour() {
+  const r = Math.floor(Math.random() * 256);
+  const g = Math.floor(Math.random() * 256);
+  const b = Math.floor(Math.random() * 256);
+  return { r, g, b };
+}
 
 function handleHover(e) {
   e.preventDefault();
@@ -40,7 +52,7 @@ function handleHover(e) {
   const { r: initialR, g: initialG, b: initialB } = initialColour;
 
   if (r === initialR && g === initialG && b === initialB) {
-    const newColour = { r: 0, g: 0, b: 0 };
+    const newColour = isRandomColour ? getRandomColour() : { r: 0, g: 0, b: 0 };
     target.style.backgroundColor = `rgba(${newColour.r}, ${newColour.g}, ${newColour.b}, 0.1)`;
     return;
   }
